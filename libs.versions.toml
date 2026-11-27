@@ -1,13 +1,13 @@
 [versions]
-minecraft = "26.3"
-fabric-loader = "0.19.5"
+minecraft = "26.4-pre-2"
+fabric-loader = "0.20.1"
 
-fabric-api = "0.160.5+26.3"
+fabric-api = "0.167.1+26.4"
 
 # Kotlin
-kotlin = "2.3.10"
+kotlin = "2.4.21"
 # Also modrinth version in gradle.properties
-fabric-kotlin = "1.13.9+kotlin.2.3.10"
+fabric-kotlin = "1.14.2+kotlin.2.4.21"
 
 fabric-permissions = "0.7.0"
 translations = "3.2.0+26.3"
