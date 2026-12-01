@@ -43,5 +43,5 @@ detekt-formatting = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version
 [plugins]
 kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
-loom = { id = "net.fabricmc.fabric-loom", version = "1.17.+" }
+loom = { id = "net.fabricmc.fabric-loom", version = "1.19.7" }
 git_hooks = { id = "com.github.jakemarsden.git-hooks", version = "0.0.2" }
