@@ -1,5 +1,5 @@
 [versions]
-minecraft = "26.4-pre-3"
+minecraft = "26.4-rc-1"
 fabric-loader = "0.20.1"
 
 fabric-api = "0.168.1+26.4"
