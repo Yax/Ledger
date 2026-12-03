@@ -16,31 +16,29 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
-// 26.4 removed StrawBedBlock.destroyBed; both methods call Level.destroyBlock now.
 @Mixin(StrawBedBlock.class)
 public abstract class StrawBedBlockMixin {
     @WrapOperation(method = "destroyOnUse", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/level/Level;destroyBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
-    private boolean logStrawBedUse(Level world, BlockPos pos, boolean drop, Operation<Boolean> original,
-                                   @Local(argsOnly = true) Player player) {
-        return ledgerLogStrawBedBreak(world, pos, drop, original, player);
+            target = "Lnet/minecraft/world/level/block/StrawBedBlock;destroyBed(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V"))
+    private void logStrawBedUse(StrawBedBlock bed, Level world, BlockPos pos, Operation<Void> original,
+                                @Local(argsOnly = true) Player player) {
+        ledgerLogStrawBedBreak(bed, world, pos, original, player);
     }
 
     @WrapOperation(method = "destroyOnLeave", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/level/Level;destroyBlock(Lnet/minecraft/core/BlockPos;Z)Z"))
-    private boolean logStrawBedLeave(Level world, BlockPos pos, boolean drop, Operation<Boolean> original) {
-        return ledgerLogStrawBedBreak(world, pos, drop, original, null);
+            target = "Lnet/minecraft/world/level/block/StrawBedBlock;destroyBed(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)V"))
+    private void logStrawBedLeave(StrawBedBlock bed, Level world, BlockPos pos, Operation<Void> original) {
+        ledgerLogStrawBedBreak(bed, world, pos, original, null);
     }
 
     @Unique
-    private boolean ledgerLogStrawBedBreak(Level world, BlockPos pos, boolean drop, Operation<Boolean> original,
-                                           @Nullable Player player) {
+    private void ledgerLogStrawBedBreak(StrawBedBlock bed, Level world, BlockPos pos, Operation<Void> original,
+                                        @Nullable Player player) {
         BlockState state = world.getBlockState(pos);
         BlockEntity blockEntity = world.getBlockEntity(pos);
-        boolean result = original.call(world, pos, drop);
+        original.call(bed, world, pos);
         if (!state.isAir() && world.getBlockState(pos).isAir()) {
             BlockBreakCallback.EVENT.invoker().breakBlock(world, pos, state, blockEntity, Sources.INTERACT, player);
         }
-        return result;
     }
 }
